@@ -1,113 +1,166 @@
+import ScrollReveal from '../components/ScrollReveal';
+
 export default function Parteneri() {
+  const parteneri = [
+    {
+      id: 1,
+      nume: 'Teatrul Național de Operă și Operetă "Nae Leonard"',
+      tip: 'Instituție Culturală',
+      descriere: 'Parteneriat strategic pentru organizarea de stagiuni studențești, audiții și integrarea tinerelor talente în corul și ansamblul soliștilor teatrului.',
+      imagine: 'parteneri/tnoonl.jpg',
+      link: 'https://www.naeleonard.ro/'
+    },
+    {
+      id: 2,
+      nume: 'Casa Artelor',
+      tip: 'Instituție Culturală',
+      descriere: 'Colaborare pentru concertele camerale și recitalurile studenților, oferind o platformă de debut și expunere în fața publicului local.',
+      imagine: 'parteneri/casa-artelor.jpg',
+      link: 'https://www.facebook.com/CasaArtelorGL'
+    },
+    {
+      id: 3,
+      nume: 'Teatrul Dramatic "Fani Tardini"',
+      tip: 'Instituție Culturală',
+      descriere: 'Sprijin pentru cursurile de arta actorului, mișcare scenică și ateliere de regie pentru studenții secției de Canto.',
+      imagine: 'parteneri/dramatic.jpg',
+      link: 'https://www.fanitardini.ro/'
+    }
+  ];
+
+  const festivaluri = [
+    {
+      id: 1,
+      nume: 'Festivalul Internațional "Leonard"',
+      tip: 'Festival de Operă',
+      descriere: 'Studenții noștri participă activ la masterclass-urile și evenimentele conexe organizate în cadrul acestui prestigios festival anual.',
+      imagine: 'parteneri/fil.jpg',
+      link: 'https://naeleonard.ro/spectacol/fil21/'
+    },
+    {
+      id: 2,
+      nume: 'Bucharest Opera Festival',
+      tip: 'Festival Internațional',
+      descriere: 'Oportunități de vizionare și implicare în producții de anvergură națională, aducând studenții în contact cu marii soliști ai României.',
+      imagine: 'parteneri/bof.jpg',
+      link: 'https://operanb.ro/calendar/'
+    },
+    {
+      id: 3,
+      nume: 'Festivalul Național Studențesc de Teatru Contemporan - ActFest XIII',
+      tip: 'Festival de Teatru',
+      descriere: 'Aprofundarea tehnicilor vocale specifice perioadei baroce și renascentiste prin ateliere și recitaluri de specialitate.',
+      imagine: 'parteneri/actfest.jpg',
+      link: 'https://www.viata-libera.ro/magazin/261219-festival-de-teatru,-cu-intrare-libera,-la-galati'
+    }
+  ];
+
   return (
-    <div className="bg-[#f8fafc] min-h-screen font-['DM_Sans'] pb-24">
+    <div className="min-h-screen bg-[#f8f9fa] font-['DM_Sans'] pb-24">
       
-      {/* --- HEADER SECȚIUNE --- */}
-      <section className="bg-[#000b1e] text-white pt-32 pb-24 px-6 text-center relative overflow-hidden">
-        {/* Accente luminoase de design */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#d4af37] rounded-full mix-blend-multiply filter blur-[150px] opacity-20"></div>
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#1e2a78] rounded-full mix-blend-screen filter blur-[150px] opacity-40"></div>
+      {/* HEADER-UL PAGINII (Fundal Întunecat) */}
+      <div className="bg-[#000b1e] text-white pt-36 pb-32 px-6 text-center">
+         <ScrollReveal>
+            <p className="text-[#d4af37] font-bold text-xs uppercase tracking-widest mb-4">Colaborări de Prestigiu</p>
+            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6">Scena e a Ta</h1>
+            <p className="text-gray-400 max-w-3xl mx-auto text-lg leading-relaxed">
+              Prin rețeaua noastră de parteneri instituționali, studenții beneficiază de oportunități reale de practică artistică, masterclass-uri și debuturi în producții profesioniste încă din anii de studiu.
+            </p>
+         </ScrollReveal>
+      </div>
+
+      {/* SECȚIUNEA DE CARDURI (Suprapusă peste header) */}
+      <div className="max-w-7xl mx-auto px-6 -mt-16 relative z-10">
         
-        <div className="max-w-4xl mx-auto relative z-10">
-          <p className="text-[#d4af37] font-bold tracking-widest uppercase mb-4 text-sm">Colaborări de Prestigiu</p>
-          <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6 text-white drop-shadow-md">
-            Scena e a Ta
-          </h1>
-          <p className="text-lg text-gray-300 font-light leading-relaxed">
-            Prin rețeaua noastră de parteneri instituționali, studenții beneficiază de oportunități reale de practică artistică, masterclass-uri și debuturi în producții profesioniste încă din anii de studiu.
-          </p>
+        {/* Titlul Secțiunii */}
+        <div className="mb-10 flex items-center gap-3">
+           <div className="w-1.5 h-8 bg-[#d4af37]"></div>
+           <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#d4af37]">Instituții Partenere</h2>
         </div>
-      </section>
 
-      {/* --- GRID PARTENERI --- */}
-      <section className="max-w-7xl mx-auto px-6 -mt-10 relative z-10">
-        
-        {/* Categoria 1: Parteneri Strategici */}
-        <div className="mb-16">
-          <h2 className="text-2xl font-serif font-bold text-[#1e2a78] border-l-4 border-[#d4af37] pl-4 mb-8">
-            Teatre și Opere Partenere
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            {/* Card Partener Principal */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl border-b-4 border-[#d4af37] hover:-translate-y-2 transition-transform duration-300 group">
-              <div className="h-32 flex items-center justify-center mb-6 border-b border-gray-100 pb-6">
-                {/* Aici poți pune logoul real al teatrului în viitor folosind un tag <img> */}
-                <i className="fa-solid fa-masks-theater text-6xl text-[#1e2a78] group-hover:scale-110 transition-transform"></i>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 text-center mb-3 font-serif">
-                Teatrul Național de Operă și Operetă "Nae Leonard"
-              </h3>
-              <p className="text-gray-500 text-center text-sm mb-4">Galați</p>
-              <p className="text-gray-600 text-sm leading-relaxed text-center">
-                Parteneriat strategic pentru organizarea de stagiuni studențești, audiții și integrarea tinerelor talente în corul și ansamblul soliștilor teatrului.
-              </p>
-            </div>
+        {/* Grila cu Parteneri */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {parteneri.map((partener, index) => (
+            <ScrollReveal key={partener.id} delay={index * 0.2}>
+              <a 
+                href={partener.link} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-gray-100 hover:border-[#d4af37]/50 h-full flex flex-col"
+              >
+                {/* Zona cu Fotografia */}
+                <div className="relative h-56 overflow-hidden bg-gray-100">
+                  <img 
+                    src={partener.imagine} 
+                    alt={partener.nume} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  {/* Overlay care apare doar la hover */}
+                  <div className="absolute inset-0 bg-[#000b1e]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                    <div className="bg-[#d4af37] text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                      <i className="fa-solid fa-arrow-up-right-from-square text-lg"></i>
+                    </div>
+                  </div>
+                </div>
 
-            {/* Card Partener 2 */}
-            <div className="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-              <div className="h-32 flex items-center justify-center mb-6 border-b border-gray-100 pb-6">
-                <i className="fa-solid fa-music text-5xl text-gray-300 group-hover:text-[#1e2a78] transition-colors"></i>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 text-center mb-3 font-serif">
-                Casa Artelor
-              </h3>
-              <p className="text-gray-500 text-center text-sm mb-4">Instituție Culturală</p>
-              <p className="text-gray-600 text-sm leading-relaxed text-center">
-                Colaborare pentru concertele camerale și recitalurile studenților, oferind o platformă de debut și expunere în fața publicului local.
-              </p>
-            </div>
+                {/* Zona cu Textul */}
+                <div className="p-8 text-center flex flex-col flex-1">
+                  <h3 className="text-xl font-serif font-bold text-[#000b1e] mb-2 group-hover:text-[#d4af37] transition-colors">{partener.nume}</h3>
+                  <p className="text-gray-400 text-sm font-bold uppercase tracking-wider mb-6">{partener.tip}</p>
+                  
+                  <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                    {partener.descriere}
+                  </p>
+                </div>
+              </a>
+            </ScrollReveal>
+          ))}
+        </div>
+      </div>
 
-            {/* Card Partener 3 */}
-            <div className="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-              <div className="h-32 flex items-center justify-center mb-6 border-b border-gray-100 pb-6">
-                <i className="fa-solid fa-building-columns text-5xl text-gray-300 group-hover:text-[#1e2a78] transition-colors"></i>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 text-center mb-3 font-serif">
-                Teatrul Dramatic
-              </h3>
-              <p className="text-gray-500 text-center text-sm mb-4">Instituție Culturală</p>
-              <p className="text-gray-600 text-sm leading-relaxed text-center">
-                Sprijin pentru cursurile de arta actorului, mișcare scenică și ateliere de regie pentru studenții secției de Canto.
-              </p>
-            </div>
+    
 
+        {/* Evenimente și Festivaluri */}
+        <div className="max-w-7xl mx-auto px-6 mt-32 border-t border-gray-200 pt-20">
+        <ScrollReveal>
+          <div className="mb-12 flex items-center gap-4">
+             <div className="w-2 h-10 bg-[#1e2a78]"></div>
+             <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#000b1e]">Festivaluri</h2>
           </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Categoria 2: Evenimente și Festivaluri (Opțional, pentru a umple pagina frumos) */}
-        <div>
-          <h2 className="text-2xl font-serif font-bold text-[#1e2a78] border-l-4 border-[#d4af37] pl-4 mb-8">
-            Festivaluri și Concursuri
-          </h2>
-          <div className="bg-white rounded-3xl p-10 shadow-md border border-gray-100">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-              <div>
-                <i className="fa-solid fa-award text-4xl text-[#d4af37] mb-4"></i>
-                <h4 className="font-bold text-gray-800">Festivalul Internațional de Canto</h4>
-                <p className="text-sm text-gray-500 mt-2">Partener Educațional</p>
-              </div>
-              <div>
-                <i className="fa-solid fa-microphone-lines text-4xl text-[#d4af37] mb-4"></i>
-                <h4 className="font-bold text-gray-800">Concursul Tinerelor Talente</h4>
-                <p className="text-sm text-gray-500 mt-2">Sponsor & Juriu</p>
-              </div>
-              <div>
-                <i className="fa-solid fa-compact-disc text-4xl text-[#d4af37] mb-4"></i>
-                <h4 className="font-bold text-gray-800">Gala Absolvenților</h4>
-                <p className="text-sm text-gray-500 mt-2">Co-Organizator</p>
-              </div>
-              <div>
-                <i className="fa-solid fa-globe text-4xl text-[#d4af37] mb-4"></i>
-                <h4 className="font-bold text-gray-800">Masterclass-uri Europene</h4>
-                <p className="text-sm text-gray-500 mt-2">Program de Schimb</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Grila aliniată perfect (items-stretch) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          {festivaluri.map((festival, index) => (
+            <ScrollReveal key={festival.id} delay={index * 0.1}>
+              <a 
+                href={festival.link} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group border border-gray-100 hover:border-[#1e2a78]/50 h-full flex flex-col"
+              >
+                <div className="relative h-56 shrink-0 overflow-hidden bg-gray-100">
+                  <img src={festival.imagine} alt={festival.nume} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-[#000b1e]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                    <div className="bg-[#1e2a78] text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                      <i className="fa-solid fa-arrow-up-right-from-square text-lg"></i>
+                    </div>
+                  </div>
+                </div>
 
-      </section>
-    </div>
+                <div className="p-8 text-center flex flex-col flex-1">
+                  <h3 className="text-xl font-serif font-bold text-[#000b1e] mb-2 group-hover:text-[#1e2a78] transition-colors">{festival.nume}</h3>
+                  <p className="text-[#1e2a78] text-xs font-bold uppercase tracking-wider mb-6 shrink-0">{festival.tip}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed flex-1 flex items-center justify-center">
+                    {festival.descriere}
+                  </p>
+                </div>
+              </a>
+            </ScrollReveal>
+          ))}
+        </div>
+      </div>
+
+      </div>
   );
 }

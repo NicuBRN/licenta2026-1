@@ -24,6 +24,35 @@ export default function DespreNoi() {
     fetchProfessors();
   }, []);
 
+  // ==========================================
+  // ALGORITM DE SORTARE IERARHICĂ A PROFESORILOR
+  // ==========================================
+
+  const ordineTitluri = {
+    'Prof. Univ. Dr.': 1,
+    'Conf. Univ. Dr.': 2,
+    'Lect. Univ. Dr.': 3,
+    'Asist. Univ. Drd.': 4
+  };
+
+  const profesoriSortati = [...profesori].sort((a, b) => {
+    if (a.isDean && !b.isDean) return -1;
+    if (!a.isDean && b.isDean) return 1;
+
+    const titluA = String(a.academicTitle).toLowerCase().trim();
+    const titluB = String(b.academicTitle).toLowerCase().trim();
+
+    const pondereA = ordineTitluri[titluA] || 99;
+    const pondereB = ordineTitluri[titluB] || 99;
+
+    if (pondereA !== pondereB) {
+      return pondereA - pondereB;
+    }
+
+    return a.lastName.localeCompare(b.lastName);
+  });
+
+
   return (
     <div className="bg-[#f1f5f9] font-['DM_Sans'] min-h-screen pb-20">
       
@@ -84,8 +113,9 @@ export default function DespreNoi() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {profesori.map((prof) => (
-              <div key={prof.id} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group flex flex-col">
+
+            {profesoriSortati.map((prof) => (
+              <div key={prof.id} className="bg-white rounded-3xl overflow-hidden shadow-xl">
                 
                 {/* Zona de Fotografie */}
                 <div className="h-80 overflow-hidden relative bg-[#000b1e]">
@@ -93,7 +123,7 @@ export default function DespreNoi() {
                     // Dacă profesorul nu are imagine setată în DB, punem un placeholder elegant
                     src={prof.profileImagePath || "https://images.unsplash.com/photo-1514533212735-5df27d970db0?q=80&w=800&auto=format&fit=crop"} 
                     alt={`${prof.firstName} ${prof.lastName}`} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                    className="w-full h-full object-cover object-top rounded-t-2xl"
                   />
                   {/* Gradient negru peste poză pentru a face textul lizibil */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#000b1e] via-[#000b1e]/20 to-transparent"></div>
@@ -118,8 +148,8 @@ export default function DespreNoi() {
                     {prof.biography || "Biografie nespecificată."}
                   </p>
                 </div>
-
-              </div>
+                {prof.isDean ? <span className="text-md bg-[#d4af37] text-black font-bold px-2 py-1 rounded">Decan</span> : null}
+            </div>
             ))}
           </div>
         )}

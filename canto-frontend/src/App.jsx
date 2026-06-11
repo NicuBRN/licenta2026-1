@@ -14,6 +14,9 @@ import Admitere from './pages/Admitere';
 import Contact from './pages/Contact';
 import Admin from './pages/Admin';
 import Galerie from './pages/Galerie';
+import EvenimenteViitoare from './pages/EvenimenteViitoare';
+import EvenimenteTrecute from './pages/EvenimenteTrecute';
+
 
 // --- COMPONENTA MAGICĂ PENTRU ANIMAȚIE ---
 // Va înveli fiecare pagină și îi va da un efect fin de Fade-In și glisare de jos în sus
@@ -50,6 +53,8 @@ function AppContent() {
             <Route path="/admitere" element={<PageTransition><Admitere /></PageTransition>} />
             <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
             <Route path="/galerie" element={<PageTransition><Galerie /></PageTransition>} />
+            <Route path="/evenimente-viitoare" element={<EvenimenteViitoare />} />
+            <Route path="/evenimente-trecute" element={<EvenimenteTrecute />} />
             
             {/* Pagina de admin nu are nevoie de animație */}
             <Route path="/admin" element={<Admin />} />

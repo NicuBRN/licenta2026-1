@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import ScrollReveal from '../components/ScrollReveal';
 
 export default function Admitere() {
   const [activeTab, setActiveTab] = useState('licenta');

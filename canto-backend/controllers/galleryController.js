@@ -12,12 +12,15 @@ exports.getGallery = async (req, res) => {
 
 exports.addPhoto = async (req, res) => {
     try {
-        const { imagePath } = req.body;
-        await db.execute('INSERT INTO gallery (imagePath) VALUES (?)', [imagePath]);
-        res.json({ success: true, message: "Fotografie adăugată!" });
+        const { imagePath, description } = req.body;
+        // Adaugă descrierea în INSERT
+        await db.execute(
+            'INSERT INTO gallery (imagePath, description) VALUES (?, ?)', 
+            [imagePath, description || '']
+        );
+        res.status(201).json({ success: true, message: 'Poză adăugată!' });
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ success: false, message: "Eroare la adăugarea fotografiei." });
+        res.status(500).json({ success: false, message: 'Eroare la salvare.' });
     }
 };
 

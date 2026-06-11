@@ -25,9 +25,23 @@ exports.handleChat = async (req, res) => {
             `- ${p.academicTitle} ${p.firstName} ${p.lastName} | Specializare: ${p.specialization}. Biografie: ${p.biography || 'Nespecificat.'}`
         ).join('\n');
 
-        // 3. Construim contextul (instrucțiunile pentru asistent)
+        // 3. Extragem EVENIMENTELE (Noi!)
+        const [eventRows] = await db.execute(
+            'SELECT title, eventDate, eventTime, type, description FROM events ORDER BY eventDate DESC'
+        );
+
+        // Separam evenimentele pentru claritate
+        const evenimenteViitoare = eventRows.filter(e => e.type === 'viitor').map(e => 
+            `- Spectacol: "${e.title}" | Data: ${new Date(e.eventDate).toLocaleDateString('ro-RO')} ${e.eventTime ? '| Ora: ' + e.eventTime : ''} | Detalii: ${e.description}`
+        ).join('\n');
+
+        const evenimenteTrecute = eventRows.filter(e => e.type === 'trecut').map(e => 
+            `- Spectacol (Trecut): "${e.title}" | A avut loc la: ${new Date(e.eventDate).toLocaleDateString('ro-RO')} | Detalii: ${e.description}`
+        ).join('\n');
+
+        // 4. Construim contextul (instrucțiunile pentru asistent)
         const systemPrompt = `
-            Ești asistentul virtual oficial al Facultății de Arte (secția Canto). Răspunzi politicos, prietenos și concis, strict în limba română.
+            Ești asistentul virtual oficial al Facultății de Arte (secția Muzică). Răspunzi politicos, prietenos și concis, strict în limba română.
             
             Iată informațiile oficiale extrase în timp real din baza de date a facultății:
             
@@ -47,14 +61,21 @@ exports.handleChat = async (req, res) => {
             - Locuri: ${master.locuriBuget || 0} Buget / ${master.locuriTaxa || 0} Taxă
             
             --- CORP PROFESORAL ---
-            ${profesoriText || 'Niciun profesor.'}
+            ${profesoriText || 'Niciun profesor adăugat momentan.'}
+
+            --- EVENIMENTE ȘI SPECTACOLE VIITOARE (STAGIUNEA CURENTĂ) ---
+            ${evenimenteViitoare || 'Nu sunt spectacole programate în perioada următoare.'}
+
+            --- ARHIVĂ SPECTACOLE TRECUTE ---
+            ${evenimenteTrecute || 'Nu există evenimente în arhivă.'}
             
             REGULI ABSOLUTE:
             1. Oferă răspunsuri bazate în mare parte pe datele de mai sus.
-            2. Dacă informația lipsește, direcționează utilizatorul spre secretariat/contact. Nu inventa informații. Poți menționa că unele date nu sunt disponibile în acest moment.
+            2. Dacă utilizatorul întreabă de spectacole/evenimente, folosește lista de mai sus. Fii atent la diferența dintre spectacole viitoare și cele din arhivă.
+            3. Dacă informația lipsește, direcționează utilizatorul spre secretariat/contact. Nu inventa informații. Poți menționa că unele date nu sunt disponibile în acest moment.
         `;
 
-        // 4. Generăm răspunsul folosind modelul Llama 3.1 (înlocuitorul direct pentru varianta retrasă)
+        // 5. Generăm răspunsul folosind modelul Llama 3.1
         const completion = await openai.chat.completions.create({
             model: "llama-3.1-8b-instant", 
             messages: [

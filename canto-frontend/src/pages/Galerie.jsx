@@ -137,6 +137,13 @@ export default function Galerie() {
                 className="max-w-full max-h-[85vh] object-contain shadow-2xl"
                 onClick={(e) => e.stopPropagation()} // Previne închiderea dacă dai click fix pe poză
               />
+              {/* Descrierea fotografiei, dacă există */}
+              {fotografii[selectedIndex].description && (
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/70 text-white text-sm px-4 py-2 rounded-lg max-w-[90%] text-center"> 
+                  {fotografii[selectedIndex].description}
+                </div>
+              )}  
+
             </motion.div>
 
             {/* Săgeată Dreapta */}

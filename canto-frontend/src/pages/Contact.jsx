@@ -46,7 +46,7 @@ export default function Contact() {
         <div className="absolute top-1/2 left-0 w-64 h-64 bg-[#1e2a78] rounded-full mix-blend-screen filter blur-[100px] opacity-50"></div>
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6 text-white drop-shadow-md">
-            Suntem Aici Pentru <span className="text-[#d4af37]">Tine</span>
+            Suntem aici pentru <span className="text-[#d4af37]">tine</span>
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto font-light">
             Ai întrebări despre procesul de admitere, repertoriu sau organizarea cursurilor? Contactează secretariatul Facultății de Arte.
@@ -67,7 +67,7 @@ export default function Contact() {
                 <i className="fa-solid fa-location-dot text-2xl text-[#1e2a78]"></i>
               </div>
               <div>
-                <h3 className="text-xl font-serif font-bold text-gray-800 mb-2">Adresă Secretariat</h3>
+                <h3 className="text-xl font-serif font-bold text-gray-800 mb-2">Adresă</h3>
                 <p className="text-gray-600 leading-relaxed">
                   Strada Domnească nr. 111<br/>
                   Galați, România
@@ -105,7 +105,7 @@ export default function Contact() {
             {/* --- HARTA GOOGLE MAPS --- */}
             <div className="bg-white p-2 rounded-3xl shadow-lg border border-gray-100 overflow-hidden h-72 relative">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2780.999238914041!2d28.053158076634713!3d45.43735163711902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b6dee59a43a6d5%3A0xc62bbda115a30d5b!2sStrada%20Domneasc%C4%83%20111%2C%20Gala%C8%9Bi%20800201!5e0!3m2!1sen!2sro!4v1717528345123!5m2!1sen!2sro" 
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d699.7789575818007!2d28.052900269671195!3d45.44732193906395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDXCsDI2JzUwLjQiTiAyOMKwMDMnMTIuOCJF!5e0!3m2!1sen!2sro!4v1781201020408!5m2!1sen!2sro" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 

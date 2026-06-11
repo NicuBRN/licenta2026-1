@@ -30,7 +30,7 @@ export default function Footer() {
             </li>
             <li>
               <a href="https://naeleonard.ro" target="_blank" rel="noreferrer" className="hover:text-[#d4af37] transition-colors">
-                Teatrul Național "Nae Leonard"
+                Teatrul Național de Operă și Operetă "Nae Leonard"
               </a>
             </li>
           </ul>
@@ -41,7 +41,8 @@ export default function Footer() {
           <h4 className="text-lg font-bold text-white mb-4">Resurse Studenți</h4>
           <div className="space-y-4">
             <a 
-              href="/docs/ghid-licenta.pdf" 
+              href="/docs/ghid-licenta.pdf"
+              target="_blank"
               download
               className="flex items-center gap-3 bg-[#1a0b16] border border-[#d4af37]/50 p-3 rounded hover:bg-[#d4af37] hover:text-black transition-all group"
             >
